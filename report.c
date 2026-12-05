@@ -71,3 +71,43 @@ void printRecs(const CampaignList *list)
         }
     }
 }
+
+int menuChoice(char *startPrompt, char **choices, int choiceCount)
+{
+    char buffer[500];
+
+    printf("\n%s\n", startPrompt);
+
+    while (1)
+    {
+        for (int i = 0; i < choiceCount; i++)
+            printf("\t%d. %s\n", i + 1, choices[i]);
+        printf(":");
+        if (fgets(buffer, sizeof(buffer), stdin) == NULL)
+        {
+            return choiceCount - 1;
+        }
+        if (strchr(buffer, '\n') == NULL)
+        {
+            int c;
+            while ((c = getchar()) != '\n' && c != EOF)
+                ;
+        }
+        int userPick = atoi(buffer);
+        // if they pick a valid choice
+        if (userPick > 0 && userPick <= choiceCount)
+        {
+            // return index of what they typed in
+            return userPick - 1;
+        }
+        int strLength = strlen(buffer);
+        if (strLength > 0)
+        {
+            char *ptr = buffer + strLength - 1;
+            while (ptr >= buffer && isspace(*ptr))
+                ptr--;
+            *(ptr + 1) = '\0';
+        }
+        printf(" '%s' is an invalid option. \n\n", buffer);
+    }
+}
