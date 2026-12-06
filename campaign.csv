@@ -1,0 +1,15 @@
+BudgetPacerClientData,,,,,,,,,,,,,
+"July 1, 2026 - July 31, 2026",,,,,,,,,,,,,
+Campaign status,Campaign,Budget,Budget name,Budget type,Status,Optimization score,Conversions,Clicks,Search impr. share,Impr.,CTR,Conv. rate,Cost
+Enabled,Search - Northeast Florida,10,--,Daily,Eligible,89.92,0,0,--,0,--,0%,0
+Enabled,Search - Pressure Washing,30,--,Daily,Eligible (Limited),44.05,14,92,19.04%,2800,3.29%,15.22%,925.24
+Enabled,Search - Jacksonville,10,--,Daily,Eligible,49.14,5,27,59.12%,313,8.63%,18.52%,351.84
+Enabled,Search - Paver Sealing,100,--,Daily,Eligible (Limited),36.23,18,132,49.08%,1336,9.88%,13.64%,1781.92
+Enabled,Search - Brand,5,--,Daily,Eligible (Limited),68.19,5,29,88.66%,210,13.81%,17.24%,113.47
+Total: Filtered campaigns,--,--,--,--,--,--,42,280,26.23%,4659,6.01%,15%,3172.47
+Total: Account,,,,,,,42,282,26.27%,4674,6.03%,14.89%,3193.52
+Total: Search,,,,,,,42,282,26.27%,4674,6.03%,14.89%,3193.52
+Total: Performance Max,,,,,,,0,0,--,0,--,0%,0
+
+
+
