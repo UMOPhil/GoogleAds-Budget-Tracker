@@ -1,5 +1,11 @@
 #include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <ctype.h>
+#include <math.h>
+
 #include "report.h"
+
 
 // return a string label for a given pace status enum value.
 
@@ -55,7 +61,7 @@ void printRecs(const CampaignList *list)
     {
         if ((p->budget - p->spendSoFar) < 0.0)
         {
-            printf("- %s: monthly budget already spent. Pause or set daily budget to $0.00.\n" p->name);
+            printf("- %s: monthly budget already spent. Pause or set daily budget to $0.00.\n", p->name);
         }
         else if (p->status == OVER)
         {

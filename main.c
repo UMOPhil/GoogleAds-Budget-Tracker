@@ -24,13 +24,13 @@ int main(int argc, char *argv[])
     // account for the arguments
     if (argc > 4)
     {
-        fprintf(stderr, "usage: %s <campaigns.csv> <day> <daysinmonth> <output.csv>");
+        fprintf(stderr, "usage: %s <campaigns.csv> <day> <daysinmonth> <output.csv>", argv[0]);
         return 1;
     }
     char *inputpath = argv[1];
     int day = atoi(argv[2]);
     int daysInMonth = atoi(argv[3]);
-    char *outputpath = (argc >= 5) ? argc[4] : "report.csv";
+    char *outputpath = (argc >= 5) ? argv[4] : "report.csv";
 
     // validate days in month
     if (daysInMonth < 28 || daysInMonth > 31)

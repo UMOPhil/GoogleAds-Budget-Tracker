@@ -48,6 +48,6 @@ void printRecs(const CampaignList *list);
 
 // define PaceStatus, Campaign, and CampaignList in campaign.h
 
-void paceStatus()
+void paceStatus();
 
 #endif
