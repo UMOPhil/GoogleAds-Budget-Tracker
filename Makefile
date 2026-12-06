@@ -23,7 +23,7 @@ report.o: report.c report.h campaign.h
 	$(CC) $(CFLAGS) -c report.c
 
 run : $(TARGET) 
-	./$(TARGET) campaigns.csv 16 30 report.csv
+	./$(TARGET) campaign.csv 16 30 report.csv
 
 clean: 
 	rm -f $(OBJS) $(TARGET) report.csv

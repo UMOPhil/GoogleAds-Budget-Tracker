@@ -22,9 +22,9 @@ what does the function do?
 int main(int argc, char *argv[])
 {
     // account for the arguments
-    if (argc > 4)
+    if (argc < 4)
     {
-        fprintf(stderr, "usage: %s <campaigns.csv> <day> <daysinmonth> <output.csv>", argv[0]);
+        fprintf(stderr, "usage: %s <campaign.csv> <day> <daysinmonth> <output.csv>", argv[0]);
         return 1;
     }
     char *inputpath = argv[1];

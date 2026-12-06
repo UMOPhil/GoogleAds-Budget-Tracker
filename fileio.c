@@ -16,7 +16,7 @@ int loadCampaigns(const char *path, CampaignList *list)
 
     char line[256];
 
-    if (fgets(line, sizeof(line), fp) == NULL)
+    if (fgets(line, sizeof(line), fp) == NULL) // skips header row.
     {
         fclose(fp);
         return 0;
@@ -24,7 +24,7 @@ int loadCampaigns(const char *path, CampaignList *list)
 
     while (fgets(line, sizeof(line), fp) != NULL)
     {
-        if (line[0] == '\n' || line[0] == '\r' || line[0] == '\0')
+        if (line[0] == '\n' || line[0] == '\r' || line[0] == '\0') // skips blank lines.
         {
             continue;
         }
