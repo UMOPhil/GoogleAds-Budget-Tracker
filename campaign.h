@@ -36,10 +36,6 @@ void calcPace(Campaign *c, int daysElapsed, int daysInMonth);
 
 void freeCampaignList(CampaignList *list);
 
-int loadCampaigns(const char *path, CampaignList *list);
-
-int writeReport(const char *path, const CampaignList *list);
-
 const char *statusLabel(PaceStatus s);
 
 void printReport(const CampaignList *list, int day, int daysInMonth);

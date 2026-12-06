@@ -6,7 +6,6 @@
 
 #include "report.h"
 
-
 // return a string label for a given pace status enum value.
 
 const char *statusLabel(PaceStatus s)
@@ -36,7 +35,7 @@ void printReport(const CampaignList *list, int day, int daysInMonth)
 
     printf("Budget Pacing Report | day %d of %d | %d days elapsed, %d remaining\n", day, daysInMonth, daysElapsed, daysRemaining);
     printf("------------------------------------------------------------------------------------------\n");
-    printf("%-18s %9s %10s %10s %7s %10s %10s %10s", "Campaign", "Budget", "Spend", "Expected", "Pace %", "Rec daily", "Projected", "Total +/-", "Status");
+    printf("%-18s %9s %10s %10s %7s %10s %10s %10s  %s\n", "Campaign", "Budget", "Spend", "Expected", "Pace %", "Rec daily", "Projected", "Total +/-", "Status");
     printf("------------------------------------------------------------------------------------------\n");
 
     for (Campaign *p = list->items; p < list->items + list->count; p++)
@@ -51,7 +50,7 @@ void printReport(const CampaignList *list, int day, int daysInMonth)
     double totalPace = (totalExpected > 0.0) ? (totalSpend / totalExpected * 100.0) : 0.0;
     double totalOverUnder = totalProjected - totalBudget;
     printf("------------------------------------------------------------------------------------------\n");
-    printf("%-18s %9.2f %10.2f %10.2f %7.1f %10f %10.2f %+10.2f\n", "TOTAL", totalBudget, totalSpend, totalExpected, totalPace, "", totalProjected, totalOverUnder);
+    printf("%-18s %9.2f %10.2f %10.2f %7.1f %10s %10.2f %+10.2f\n", "TOTAL", totalBudget, totalSpend, totalExpected, totalPace, "", totalProjected, totalOverUnder);
 }
 
 void printRecs(const CampaignList *list)
