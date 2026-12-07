@@ -6,20 +6,17 @@
 #include "fileio.h"
 #include "report.h"
 
-void readLine(const char *prompt, char *dest, size_t size)
+static void readLine(const char *prompt, char *dest, size_t size)
 {
     printf("%s", prompt);
+    fflush(stdout);
 
     if (fgets(dest, (int)size, stdin))
     {
         dest[0] = '\0';
+        return;
     }
-    else
-    {
-        int c;
-        while ((c = getchar()) != '\n' && c != EOF)
-            ;
-    }
+    dest[strcspn(dest, "\r\n")] = '\0';
 }
 
 void promptAnAdCampaign(CampaignList *list, int daysElapsed, int daysInMonth)

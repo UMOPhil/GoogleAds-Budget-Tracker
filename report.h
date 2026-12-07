@@ -5,5 +5,5 @@
 const char *statusLabel(PaceStatus s);
 void printReport(const CampaignList *list, int day, int daysInMonth);
 void printRecs(const CampaignList *list);
-int menuChoice(char *startPrompt, char **choices, int choiceCount);
+int menuChoice(const char *startPrompt, const char * const *choices, int choiceCount);
 #endif
