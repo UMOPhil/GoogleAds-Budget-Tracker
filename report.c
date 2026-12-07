@@ -30,17 +30,17 @@ void printReport(const CampaignList *list, int day, int daysInMonth)
     int daysRemaining = daysInMonth - daysElapsed;
     double totalBudget = 0.0;
     double totalSpend = 0.0;
-    double totalExpected = 0.0;
+    double totalExpected = 0.0;       
     double totalProjected = 0.0;
 
     printf("Budget Pacing Report | day %d of %d | %d days elapsed, %d remaining\n", day, daysInMonth, daysElapsed, daysRemaining);
-    printf("------------------------------------------------------------------------------------------\n");
-    printf("%-18s %9s %10s %10s %7s %10s %10s %10s  %s\n", "Campaign", "Budget", "Spend", "Expected", "Pace %", "Rec daily", "Projected", "Total +/-", "Status");
-    printf("------------------------------------------------------------------------------------------\n");
+    printf("----------------------------------------------------------------------------------------\n");
+    printf("%-18s %10s %7s %10s %10s %10s %10s %s\n", "Campaign", "Expected", "Pace %", "Rec daily", "Projected", "Total +/-", "Daily +/-", "Status");
+    printf("----------------------------------------------------------------------------------------\n");
 
     for (Campaign *p = list->items; p < list->items + list->count; p++)
     {
-        printf("%-18s %9.2f %10.2f %10.2f %7.1f %10.2f %10.2f %+10.2f %s\n", p->name, p->budget, p->spendSoFar, p->expectedSpend, p->pacePct, p->recDailyBudget, p->projectedSpend, p->totalOverUnder, statusLabel(p->status));
+        printf("%-18s %10.2f %7.1f %10.2f %10.2f %+10.2f %+10.2f %s\n", p->name, p->expectedSpend, p->pacePct, p->recDailyBudget, p->projectedSpend, p->totalOverUnder, p->dailyOverUnder, statusLabel(p->status));
         totalBudget += p->budget;
         totalSpend += p->spendSoFar;
         totalExpected += p->expectedSpend;
@@ -49,16 +49,16 @@ void printReport(const CampaignList *list, int day, int daysInMonth)
 
     double totalPace = (totalExpected > 0.0) ? (totalSpend / totalExpected * 100.0) : 0.0;
     double totalOverUnder = totalProjected - totalBudget;
-    printf("------------------------------------------------------------------------------------------\n");
-    printf("%-18s %9.2f %10.2f %10.2f %7.1f %10s %10.2f %+10.2f\n", "TOTAL", totalBudget, totalSpend, totalExpected, totalPace, "", totalProjected, totalOverUnder);
+    printf("----------------------------------------------------------------------------------------\n");
+    printf("%-18s %10.2f %7.1f %10s %10.2f %+10.2f\n", "TOTAL", totalExpected, totalPace, "", totalProjected, totalOverUnder);
 }
 
 void printRecs(const CampaignList *list)
 {
     printf("\nRecommendations\n");
-    for (Campaign *p = list->items; p < list->items; p++)
+    for (Campaign *p = list->items; p < list->items + list->count; p++)
     {
-        if ((p->budget - p->spendSoFar) < 0.0)
+        if ((p->budget - p->spendSoFar) <= 0.0)
         {
             printf("- %s: monthly budget already spent. Pause or set daily budget to $0.00.\n", p->name);
         }
