@@ -11,7 +11,7 @@ static void readLine(const char *prompt, char *dest, size_t size)
     printf("%s", prompt);
     fflush(stdout);
 
-    if (fgets(dest, (int)size, stdin))
+    if (fgets(dest, (int)size, stdin) == NULL)
     {
         dest[0] = '\0';
         return;
@@ -200,3 +200,19 @@ int main(int argc, char *argv[])
     freeCampaignList(&list);
     return 0;
 }
+
+
+
+
+/*
+
+to do list for finalizing project
+
+add a readme file - instructions for the whole thing. 
+colorizing some of the report.
+adding more comments as required.
+check memory leaks.
+check compliance against project requirements.
+
+
+*/

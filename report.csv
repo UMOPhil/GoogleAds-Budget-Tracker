@@ -1,0 +1,7 @@
+name, budget, spend, expected, pace_pct, rec_daily, projected, totalOverUnder, dailyOverUnder, status
+Search - Brand, 5.00, 113.47, 2.50, 4538.8, 0.00, 113.47, 108.47, 0.00, OVER
+Search - Jacksonville, 10.00, 351.84, 5.00, 7036.8, 0.00, 351.84, 341.84, 0.00, OVER
+Search - Pressure Washing, 30.00, 925.24, 15.00, 6168.3, 0.00, 1128.49, 1098.49, 13.55, OVER
+Search - Paver Sealing, 100.00, 1781.92, 50.00, 3563.8, 0.00, 4771.72, 4671.72, 199.32, OVER
+Search - Northeast Florida, 10.00, 0.00, 5.00, 0.0, 0.67, 0.00, -10.00, -0.67, UNDER
+campaign.csv, 3000.00, 2000.00, 1500.00, 133.3, 66.67, 4475.00, 1475.00, 98.33, OVER
