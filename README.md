@@ -1,6 +1,9 @@
-#Google Ads Budget Pacer
+#Google Ads Budget Pacer (Final COS 135 Project)
 
-This program takes the data provided in the repo (campaign.csv) and tracks your monthly advertising spend. 
+Description:
+
+For my final project this program takes the data provided in the repo (campaign.csv) tracks your monthly advertising spend, outputs the numbers after crunching them, and gives you recommendations based on your campaign numbers. The colorizing of the report in terminal is what I've chosen to implement for this project as something that was not taught explicitly in class.
+
 The inspiration to build this came from akvertise.com. The reverse pacing method is an advanced spending tactic that
 is used to get a more consistent flow of clicks & leads for your Google Ads campaigns. 
 You can also check it out here: https://youtu.be/PSlS3ovDxgM?si=Jt8AHqBXA1qYIyvl
