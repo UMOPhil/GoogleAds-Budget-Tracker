@@ -13,15 +13,21 @@ Tools like this can cost anywhere from $149/month to $3000 a month at the enterp
 I'd advise doing it on a Monday so you can efficiently spend over the week and one more time on Friday.
 So throughout the month every monday and friday you can run the program in the terminal and this cadence will give you the most bang for your buck with the allocated monthly budgets you have set for the month on each campaigns.
 
-Instructions on how to use it:
+Instructions on how to use it (2 ways):
 
--Fire up the terminal and type input the command - run make.
+-This can be run from the terminal after executing make. 
+-Or you can call the non-interactive version and just run pacer with the arguments 
+and it will do everything one time. Interactive executes pacing on its own with no arguments
+./pacer campaigns.csv 16 30 report.csv (16 represents day, 30 represents day in month. i.e. can change if you want)
 
--The program will immediately ask you for the name of your csv file?
+-Fire up the terminal and type input the command - make run or just write the command with ./pacer itself with no arguments.
+(if ./pacer is ran the executable goes into interactive mode)
 
--It will ask you what day is it in the month (For this run its 16 so, input 16 days)
+-The program will immediately ask you for the name of your csv file.
 
--It will ask you how many days in the month (For this run its 30 so, input 30 days)
+-It will ask you what day is it in the month.
+
+-It will ask you how many days in the month.
 
 -A menu will appear with 4 options:
 
@@ -37,7 +43,7 @@ Looking at the recommendations like this will also advise you on daily budget ch
 -It does so by asking you on the spot the following: Name of the campaign, Monthly budget for the campaign, spend so far aka how much did the campaign spend already in this month, and yesterdays spend for the campaign. The program will then crunch the numbers once more and tell you if its over or under pacing and by how much.
 
 7. Export report to csv.
--This works with add new campaign.
+-This works with add new campaign or if you want to generate a report based on the input that was used in the beginning.
 Once you are done adding your campaigns if you choose this option then a new report.csv will get generated.
 The data from your newly added campaign will populate as a new line in your new report.csv. 
 
@@ -46,4 +52,4 @@ The data from your newly added campaign will populate as a new line in your new 
 
 
 Thanks,
-Phil
+Phil Ramos.
