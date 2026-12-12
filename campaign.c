@@ -4,15 +4,22 @@
 
 /*
 
-initList()
-addCampaign()
-calcPace()
-freeCampaignList()
+Campaign management functions. This file contains functions for initializing,
+adding, managing campaigns in CampaignList. It also includes functions
+for calculating the pacing of campaigns based on elapsed days,
+and total days in the month.
 
 */
 
-// initialize a CampaignList with a given starting capacity (startCapacity)
-// returns 0 on success, otherwise returns 1 on failure.
+/*
+Purpose: Initialize CampaignList with a given starting capacity.
+
+Arguments:
+    -list: pointer to the CampaignList to initialize.
+    -startCapacity: initial number of slots to allocate for campaigns.
+
+Returns: 0 on success, 1 on failure.
+*/
 
 int initList(CampaignList *list, int startCapacity)
 {
@@ -34,8 +41,15 @@ int initList(CampaignList *list, int startCapacity)
     return 0;
 }
 
-// this function adds a campaign 'c' to the list.
-// returns 0 on success, otherwise returns 1 on failure.
+/*
+Purpose: Add a campaign to the list.
+
+Arguments:
+    -list: pointer to the campaign to add to.
+    -c: the campaignt to be added to.
+
+Returns: 0 on success, 1 on failure.
+*/
 int addCampaign(CampaignList *list, Campaign c)
 {
     if (list == NULL)
@@ -59,7 +73,17 @@ int addCampaign(CampaignList *list, Campaign c)
     return 0;
 }
 
-// calculate the pace of a campaign based on elapsed days & the days in a month.
+/*
+Purpose: calculate the pace of a campaign based on elapsed days & the days in a month.
+
+Arguments:
+    -c: pointer to the campaign to calculate pace for.
+    -daysElapsed: number of days that have elapsed in the month.
+    -daysInMonth: total number of days in the month.
+
+Returns: void/nothing.
+*/
+
 void calcPace(Campaign *c, int daysElapsed, int daysInMonth)
 {
     int daysRemaining = daysInMonth - daysElapsed;
@@ -103,6 +127,14 @@ void calcPace(Campaign *c, int daysElapsed, int daysInMonth)
         c->status = ON_PACE;
 }
 
+/*
+Purpose: Free the memory allocated for a CampaignList.
+
+Arguments:
+    -list: pointer to the CampaignList to free/release allocated memory.
+
+Returns: void/nothing.
+*/
 void freeCampaignList(CampaignList *list)
 {
     if (list == NULL)

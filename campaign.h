@@ -42,8 +42,6 @@ void printReport(const CampaignList *list, int day, int daysInMonth);
 
 void printRecs(const CampaignList *list);
 
-// define PaceStatus, Campaign, and CampaignList in campaign.h
-
 void paceStatus();
 
 #endif

@@ -4,6 +4,21 @@
 #include "fileio.h"
 #include "report.h"
 
+/*
+This file contains functions for reading campaign data from a csv file,
+and writing reports to a csv file. It includes functions to load campaigns
+into a CampaignList and to write the campaign report to a specified file.
+*/
+
+/*
+Purpose: Read campaigns from csv file into the provided CampaignList.
+
+Arguments:
+    -path: The path to the csv file to read.
+    -list: Pointer to the CampaignList to populate with campaigns.
+
+Returns: 0 on success, 1 on failure.
+*/
 int loadCampaigns(const char *path, CampaignList *list)
 {
 
@@ -52,6 +67,16 @@ int loadCampaigns(const char *path, CampaignList *list)
     return 0;
 }
 
+
+/*
+Purpose: Writes the campaign report to a csv file.
+
+Arguments:
+    -path: Path to the csv file to write.
+    -list: Pointer to the campaignList containing campaigns to write.
+
+Returns: 0 on success, 1 on failure.
+*/
 int writeReport(const char *path, const CampaignList *list)
 {
     FILE *fp = fopen(path, "w");

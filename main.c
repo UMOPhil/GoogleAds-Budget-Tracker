@@ -6,6 +6,24 @@
 #include "fileio.h"
 #include "report.h"
 
+/*
+This program reads campaign data from csv file, calculates pacing information,
+and provides an interactive menu for the users to view reports,
+add campaigns, and export data in a csv.
+*/
+
+/*
+Purpose: Read a line of input from the user with a prompt.
+It also trims the new line character and handles empty input.
+
+Arguments:
+    -prompt: It is the message to display the user input.
+    -dest:  Buffer to store the input.
+    -size: Size of the buffer.
+
+Returns: void/nothing.
+*/
+
 static void readLine(const char *prompt, char *dest, size_t size)
 {
     printf("%s", prompt);
@@ -19,6 +37,17 @@ static void readLine(const char *prompt, char *dest, size_t size)
     dest[strcspn(dest, "\r\n")] = '\0';
 }
 
+/*
+Purpose: This function prompts the user for campaign details and adds it to the list.
+It calculates the pace based on provided days elapsed and days in the month.
+
+Arguments:
+    -list: Pointer to the CampaignList to add the campaign to.
+    -daysElapsed: Number of days that have elapsed in the month.
+    -daysInMonth: Total number of days in the month.
+
+Returns: void/nothing.
+*/
 void promptAnAdCampaign(CampaignList *list, int daysElapsed, int daysInMonth)
 {
     Campaign c;
@@ -46,6 +75,19 @@ void promptAnAdCampaign(CampaignList *list, int daysElapsed, int daysInMonth)
     }
     printf("Added '%s' (%s, pace %.1f%%).\n", c.name, statusLabel(c.status), c.pacePct);
 }
+
+/*
+Purpose: Used to display an interactive menu for the user to view reports,
+recommendations, add campaigns, or export reports.
+
+Arguments:
+    -list: Pointer to CampaignList containing campaigns.
+    -Day: Current day of the month.
+    -daysInMonth: Total number of days in the month.
+    -outputpath: Path to export for the csv file.
+
+Returns: void/nothing.
+*/
 
 void runInteractiveMenu(CampaignList *list, int day, int daysInMonth, const char *outputpath)
 {
@@ -85,6 +127,18 @@ void runInteractiveMenu(CampaignList *list, int day, int daysInMonth, const char
     }
 }
 
+/*
+Purpose: Handles command line arguments, initialize the CampaignList,
+load campaigns from the csv file, calculates pacing,
+either run in interactive mode or generate a report.
+
+Arguments:
+    -argc: Number of command line arguments.
+    -argv: Array of command line argument strings.
+
+Returns: 0 on success or 1 on invalid arguments or file/allocation errors.
+*/
+
 int main(int argc, char *argv[])
 {
     int interactive = 0;
@@ -98,19 +152,19 @@ int main(int argc, char *argv[])
 
         interactive = 1;
         char buff[256];
-        readLine("Input space csv path [campaign.csv]: ", buff, sizeof(buff));
+        readLine("Type the name of your campaign file [campaign.csv]: ", buff, sizeof(buff));
         if (buff[0] != '\0')
         {
             static char custominput[256];
             snprintf(custominput, sizeof(custominput), "%s", buff);
             inputpath = custominput;
         }
-        readLine("Todays of the month [16]: ", buff, sizeof(buff));
+        readLine("Todays day in the month [current day]: ", buff, sizeof(buff));
         if (buff[0] != '\0')
         {
             day = atoi(buff);
         }
-        readLine("Days in this month [30]: ", buff, sizeof(buff));
+        readLine("Days in this month [30 or 31]: ", buff, sizeof(buff));
         if (buff[0] != '\0')
         {
             daysInMonth = atoi(buff);
@@ -201,18 +255,55 @@ int main(int argc, char *argv[])
     return 0;
 }
 
-
-
-
 /*
 
 to do list for finalizing project
 
-add a readme file - instructions for the whole thing. 
+add a readme file - instructions for the whole thing.
+
 colorizing some of the report.
 adding more comments as required.
-check memory leaks.
-check compliance against project requirements.
 
+check memory leaks - DONE (run commands if I want to check)
+
+check compliance against project requirements.
+make sure it runs in ubuntu.
+
+
+a demo video is a requirement as well
+so that he can see that I got it running if it doesnt on his end.
+
+
+
+
+
+
+
+
+
+More questions after running writing the reaadme file...
+
+-how do you run this without using make run - it runs without make run. does take ./pacer by itself. needs executable and o file.
+so if i make clean - then that doesnt run.
+
+
+
+-if the user is running this on a different day (not on the 16th) and in a month where there is 31 days
+will the program execute the math correctly - yes it does.
+
+
+-possible to change the program prompt question to the following:
+
+-"input space csv path" --> type in the name of your campaign file.
+-"todays day of the month" --> Day in month:
+-"days in this month" --> Days in current month:
+
+
+-does a report automatically get generated as a new csv if they dont add campaigns?
+-generates report it you choose the option
+
+
+
+-so the user can actually specify the file name of the report when running it at the beginning.
 
 */
