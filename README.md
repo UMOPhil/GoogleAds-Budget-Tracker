@@ -17,7 +17,7 @@ I'd advise doing it on a Monday so you can efficiently spend over the week and o
 -This can be run from the terminal after executing make. 
 -Or you can call the non-interactive version and just run pacer with the arguments 
 and it will do everything one time. Interactive executes pacing on its own with no arguments.
-./pacer campaigns.csv 16 30 report.csv (16 represents day, 30 represents day in month. i.e. can change if you want)
+./pacer campaign.csv 16 30 report.csv (16 represents day, 30 represents day in month. i.e. can change if you want)
 
 -Fire up the terminal and type the command - make run or just type the command with ./pacer itself with no arguments.
 (if ./pacer is ran the executable goes into interactive mode)
