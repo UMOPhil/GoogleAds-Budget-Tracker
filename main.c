@@ -6,11 +6,11 @@
 #include "fileio.h"
 #include "report.h"
 
-/*
-This program reads campaign data from csv file, calculates pacing information,
-and provides an interactive menu for the users to view reports,
-add campaigns, and export data in a csv.
-*/
+
+// This program reads campaign data from csv file, calculates pacing information,
+// and provides an interactive menu for the users to view reports,
+// add campaigns, and export data in a csv.
+
 
 /*
 Purpose: Read a line of input from the user with a prompt.
@@ -255,55 +255,6 @@ int main(int argc, char *argv[])
     return 0;
 }
 
-/*
-
-to do list for finalizing project
-
-add a readme file - instructions for the whole thing.
-
-colorizing some of the report.
-adding more comments as required.
-
-check memory leaks - DONE (run commands if I want to check)
-
-check compliance against project requirements.
-make sure it runs in ubuntu.
-
-
-a demo video is a requirement as well
-so that he can see that I got it running if it doesnt on his end.
 
 
 
-
-
-
-
-
-
-More questions after running writing the reaadme file...
-
--how do you run this without using make run - it runs without make run. does take ./pacer by itself. needs executable and o file.
-so if i make clean - then that doesnt run.
-
-
-
--if the user is running this on a different day (not on the 16th) and in a month where there is 31 days
-will the program execute the math correctly - yes it does.
-
-
--possible to change the program prompt question to the following:
-
--"input space csv path" --> type in the name of your campaign file.
--"todays day of the month" --> Day in month:
--"days in this month" --> Days in current month:
-
-
--does a report automatically get generated as a new csv if they dont add campaigns?
--generates report it you choose the option
-
-
-
--so the user can actually specify the file name of the report when running it at the beginning.
-
-*/

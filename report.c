@@ -169,7 +169,7 @@ void printRecs(const CampaignList *list)
 }
 
 /*
-Purpose: Implement an menu that was live coded in class.
+Purpose: Implement a menu like the one live coded in class.
 This menu was adapted from the example code to give the user interactive options.
 
 Arguments:
