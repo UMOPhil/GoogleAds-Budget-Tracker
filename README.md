@@ -19,10 +19,12 @@ I'd advise doing it on a Monday so you can efficiently spend over the week and o
 and it will do everything one time. Interactive executes pacing on its own with no arguments.
 ./pacer campaign.csv 16 30 report.csv (16 represents day, 30 represents day in month. i.e. can change if you want)
 
--Fire up the terminal and type the command - make run or just type the command with ./pacer itself with no arguments.
+-Fire up the terminal and type in the command make.
+
+-then execute ./pacer itself with no arguments.
 (if ./pacer is ran the executable goes into interactive mode)
 
--The program will immediately ask you for the name of your csv file.
+-The program will immediately ask you for the name of the csv file in this repo (dummy data for this project).
 
 -It will ask you what day it is in the month.
 
