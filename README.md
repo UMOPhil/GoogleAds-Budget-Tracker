@@ -52,6 +52,7 @@ The data from your newly added campaign will populate as a new line in your new 
 -If you want to end the program choose this option.
 
 Heres the video link of how it works: 
+https://www.loom.com/share/d1630b3799fd43c194601038682c890a
 
 Thank you,
 Phil Ramos.
